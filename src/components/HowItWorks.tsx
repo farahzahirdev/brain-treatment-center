@@ -35,22 +35,21 @@ export default function HowItWorks() {
           <div>
             <dt>Standard TMS</dt>
             <dd>
-              FDA-cleared for major depressive disorder in adults. Many plans cover it when their
-              criteria are met, and TRICARE covers eligible treatment with preauthorization.
+              FDA-cleared for major depressive disorder in adults. We check your benefits before you
+              start.
             </dd>
           </div>
           <div>
             <dt>EEG-guided MeRT&reg;</dt>
             <dd>
-              Personalized with your qEEG and EKG, for depression and a wider range of conditions.
-              MeRT is self-pay and is not covered by TRICARE.
+              Guided by your qEEG and EKG, for depression and a wider range of conditions. Self-pay.
             </dd>
           </div>
         </dl>
         <div className="paths-foot">
           <p>
-            <strong>Veterans, service members and military families:</strong> we&rsquo;ll check your
-            TRICARE eligibility and request preauthorization for you.
+            <strong>Veterans, service members and military families:</strong> TRICARE covers
+            eligible TMS for depression, but not MeRT. We request preauthorization for you.
           </p>
           <div className="cta-row">
             <QualifyButton variant="blue" />

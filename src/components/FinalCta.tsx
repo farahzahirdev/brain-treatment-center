@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { CallButton } from "@/components/CTAButtons";
 import {
@@ -11,7 +10,7 @@ import {
   FORM_NAME,
   FORM_SECTION_ID,
   HOURS_LABEL,
-  IMAGES,
+  MAPS_EMBED_URL,
   MAPS_URL,
 } from "@/lib/constants";
 import { mountAndBindGhlForm, unmountGhlEmbed } from "@/lib/ghlEmbed";
@@ -46,27 +45,36 @@ export default function FinalCta() {
 
   return (
     <section className="final" aria-labelledby="final-heading">
-      <div className="final-scene" aria-hidden="true">
-        <Image src={IMAGES.newport} alt="" fill sizes="100vw" quality={90} />
-      </div>
       <div className="wrap final-grid">
-        <div className="final-copy">
-          <h2 id="final-heading">Schedule your free consultation</h2>
-          <p className="final-lead">
-            Answer a few quick questions to find out if you qualify. Our New Patient Coordinator
-            will walk you through your options, with no obligation to go ahead.
-          </p>
-          <CallButton variant="blue" />
-          <address className="final-info">
-            <p>{HOURS_LABEL}</p>
-            <p>
-              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-                {ADDRESS_LINES[0]}
-                <br />
-                {ADDRESS_LINES[1]}
-              </a>
+        <div className="final-side">
+          <div className="final-copy">
+            <h2 id="final-heading">Schedule your free consultation</h2>
+            <p className="final-lead">
+              Answer a few quick questions to find out if you qualify. Our New Patient Coordinator
+              will walk you through your options, with no obligation to go ahead.
             </p>
-          </address>
+            <CallButton variant="blue" />
+          </div>
+          <div className="final-visit">
+            <address className="final-info">
+              <p>{HOURS_LABEL}</p>
+              <p>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                  {ADDRESS_LINES[0]}
+                  <br />
+                  {ADDRESS_LINES[1]}
+                </a>
+              </p>
+            </address>
+            <iframe
+              className="final-map"
+              src={MAPS_EMBED_URL}
+              title="Map showing Brain Treatment Center, 1601 Dove St #275, Newport Beach"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
         <div id={FORM_SECTION_ID} className="final-form">
           <h3>Find out if you Qualify</h3>

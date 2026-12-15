@@ -6,7 +6,6 @@ import heroTablet from "../../public/images/hero-tablet.webp";
 import heroWide from "../../public/images/hero-wide.webp";
 import logo from "../../public/images/logo.png";
 import mapImg from "../../public/images/map.webp";
-import newport from "../../public/images/newport.webp";
 import record from "../../public/images/record.webp";
 import personalize from "../../public/images/personalize.webp";
 
@@ -22,7 +21,6 @@ export const IMAGES = {
   heroTablet,
   heroWide,
   logo,
-  newport,
 } as const;
 
 export const FORM_SECTION_ID = "qualify";
@@ -45,9 +43,11 @@ export const PHONE_HREF = "tel:+19494181108";
 
 export const HOURS_LABEL = "Monday to Friday, 9 am to 5 pm";
 export const ADDRESS_LINES = ["1601 Dove St #275", "Newport Beach, CA 92660"] as const;
-export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+/** The clinic's Google listing, the same one its own website embeds (33.66441, -117.86653). */
+export const MAPS_URL = "https://www.google.com/maps?cid=14047365927885648856";
+export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(
   "Brain Treatment Center, 1601 Dove St #275, Newport Beach, CA 92660",
-)}`;
+)}&ll=33.66441,-117.8665344&z=15&output=embed`;
 
 export const NAV_LINKS = [
   { label: "How it works", href: `#${HOW_SECTION_ID}` },

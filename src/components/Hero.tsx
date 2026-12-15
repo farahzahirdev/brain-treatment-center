@@ -24,9 +24,8 @@ export default function Hero() {
         <div className="hero-copy">
           <h1 id="hero-heading">Recover brain function with personalized TMS therapy</h1>
           <p className="hero-lead">
-            Gentle, noninvasive brain stimulation tailored to your unique brainwave patterns. A
-            drug-free option for depression and anxiety when other treatments haven&rsquo;t been
-            enough.
+            Gentle brain stimulation tailored to your unique brainwave patterns, for depression and
+            anxiety when other treatments haven&rsquo;t been enough.
           </p>
           <div className="cta-row">
             <QualifyButton variant="cyan" />

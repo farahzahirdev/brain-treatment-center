@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { QualifyButton } from "@/components/CTAButtons";
 import FoxVideo from "@/components/FoxVideo";
 import { CLINIC_SECTION_ID, IMAGES, STATS } from "@/lib/constants";
 
@@ -39,6 +40,9 @@ export default function Clinic() {
             our care, including how brain maps guide each treatment plan, and leads training for
             other physicians in MeRT.
           </p>
+          <div className="cta-row kim-cta">
+            <QualifyButton variant="blue" />
+          </div>
           <figure className="fox">
             <FoxVideo />
             <figcaption>

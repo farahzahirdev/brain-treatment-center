@@ -173,6 +173,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .fox figcaption { margin-top: 14px; }
 .fox strong { color: var(--ink); }
 
+.people .kim-cta { justify-content: flex-start; margin-top: 22px; }
+
 /* FAQ */
 .faq { padding-block: 0 88px; }
 .faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
@@ -191,15 +193,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .faq-item.is-open .faq-answer p { opacity: 1; transition: opacity .35s .08s; }
 
 /* 6. Final CTA */
-.final { position: relative; isolation: isolate; background: var(--mist); padding-bottom: 96px; }
-.final-scene { position: absolute; inset: 0 0 auto; height: 620px; z-index: -1; }
-.final-scene img { object-fit: cover; object-position: 60% 50%; }
-.final-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(234 246 251 / .95) 12%, rgb(234 246 251 / .72) 48%, rgb(234 246 251 / 0) 85%), linear-gradient(transparent 62%, var(--mist)); }
+.final { background: var(--mist); padding-bottom: 96px; }
 .final-grid { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 64px; align-items: start; padding-top: 88px; }
-.final-copy { position: sticky; top: 150px; padding-top: 24px; color: var(--ink); }
+/* Stays in view while the form scrolls. On short screens it sticks by its bottom edge, so the map is never cut off */
+.final-side { position: sticky; top: min(100px, calc(100vh - 770px)); display: grid; gap: 28px; }
+.final-copy { padding-top: 24px; color: var(--ink); }
 .final-lead { margin: 18px 0 28px; font-size: 1.125rem; max-width: 30em; }
-.final-info { margin-top: 28px; font-style: normal; font-weight: 600; display: grid; gap: 10px; }
+.final-info { color: var(--ink); font-style: normal; font-weight: 600; display: grid; gap: 10px; }
 .final-info a { text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+.final-map { display: block; width: 100%; height: 280px; margin-top: 20px; border: 0; border-radius: var(--radius); background: #dcebf3; }
 .final-form { background: #fff; border-radius: 24px; padding: 32px 20px 16px; box-shadow: 0 24px 60px -28px rgb(11 42 64 / .4); }
 .final-form h3 { padding-inline: 12px; font-size: 1.625rem; }
 
@@ -263,10 +265,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   .faq-list { width: 100%; max-width: 720px; margin-inline: auto; }
   .people { gap: 40px; }
   .final-grid { gap: 40px; }
-  .final-copy { position: static; padding-top: 0; }
+  .final-copy { padding-top: 0; }
+  /* Stacked: heading, form, then hours and map */
+  .final-side { display: contents; }
+  .final-visit { order: 1; }
+  .final-visit { width: 100%; max-width: 620px; margin-inline: auto; text-align: center; }
   .final-info { justify-items: center; }
+  .final-map { height: 280px; }
   .final-form { width: 100%; max-width: 620px; margin-inline: auto; }
-  .final-scene::after { background: linear-gradient(rgb(234 246 251 / .86), rgb(234 246 251 / .8) 60%, var(--mist)); }
 }
 /* 1024-class tablets: taller hero */
 @media (min-width: 960px) and (max-width: 1100px) {
@@ -307,6 +313,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   .paths-foot { align-items: stretch; margin-top: 20px; }
   .paths-foot p { margin-inline: auto; }
   .kim-bio { text-align: center; }
+  .people .kim-cta { justify-content: center; }
   .stats-row { gap: 10px; margin-top: 24px; }
   .stats-row dd { font-size: clamp(1.625rem, 7.6vw, 3.5rem); }
   .stats-row dt { margin-top: 6px; font-size: .875rem; line-height: 1.25; }
