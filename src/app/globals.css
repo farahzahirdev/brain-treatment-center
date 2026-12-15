@@ -295,7 +295,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   .header-bar { height: 66px; gap: 12px; }
   .header-logo img { width: 148px; }
   .header-actions { gap: 10px; }
-  .header-phone { width: 44px; height: 44px; justify-content: center; border: 1px solid var(--line); border-radius: 50%; color: var(--blue); }
+  /* Smaller to look at, but ::after keeps a 44px tap area */
+  .header-actions .btn-sm { position: relative; min-height: 36px; padding: 0 15px; font-size: .875rem; }
+  .header-phone .btn-icon { width: 16px; height: 16px; }
+  .header-phone::after, .header-actions .btn-sm::after { content: ""; position: absolute; inset: -5px 0; }
+  .header-phone::after { inset: -5px; }
+  .header-phone { position: relative; width: 36px; height: 36px; justify-content: center; border: 1px solid var(--line); border-radius: 50%; color: var(--blue); }
   .header-phone span, .only-wide { display: none; }
   .only-narrow { display: inline; }
   .how, .cond, .clinic { padding-block: 52px; }
