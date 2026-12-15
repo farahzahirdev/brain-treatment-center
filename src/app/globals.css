@@ -229,21 +229,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   .header-nav { display: none; }
   .header-actions { margin-left: auto; }
 
-  .hero { --photo: clamp(380px, 52vw, 560px); }
+  .hero { --photo: clamp(380px, 52vw, 560px); --fade: calc(var(--photo) * .43); }
   .hero-media { inset: auto 0 0; height: var(--photo); }
   .hero-img { object-position: 50% 72%; }
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      #0a2538 0%,
-      rgb(10 37 56 / .9) 8%,
-      rgb(10 37 56 / .66) 17%,
-      rgb(10 37 56 / .34) 26%,
-      rgb(10 37 56 / .1) 35%,
-      rgb(10 37 56 / 0) 43%
+      #0a2538 0,
+      rgb(10 37 56 / .9) calc(var(--fade) * .19),
+      rgb(10 37 56 / .66) calc(var(--fade) * .4),
+      rgb(10 37 56 / .34) calc(var(--fade) * .6),
+      rgb(10 37 56 / .1) calc(var(--fade) * .81),
+      rgb(10 37 56 / 0) var(--fade)
     );
   }
-  .hero-inner { display: block; min-height: 0; padding-block: 52px calc(var(--photo) - 36px); }
+  .hero-inner { display: block; min-height: 0; padding-block: 84px calc(var(--photo) - 36px); }
   .hero-copy { max-width: 680px; margin-inline: auto; text-align: center; }
   .hero h1 { font-size: clamp(2.125rem, 5.4vw, 3rem); }
   .hero-lead { max-width: 34em; margin: 16px auto 26px; text-wrap: balance; }
@@ -267,11 +267,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   .final-form { width: 100%; max-width: 620px; margin-inline: auto; }
   .final-scene::after { background: linear-gradient(rgb(234 246 251 / .86), rgb(234 246 251 / .8) 60%, var(--mist)); }
 }
-/* Landscape tablet: shorter photo, so the face stays on the first screen */
+/* 1024-class tablets: taller hero */
+@media (min-width: 960px) and (max-width: 1100px) {
+  .hero { --photo: 640px; --fade: 230px; }
+  .hero-img { object-position: 50% 100%; }
+}
+/* Landscape tablet: crop from higher up, so the face stays on the first screen */
 @media (min-width: 821px) and (max-width: 1100px) and (max-height: 860px) {
-  .hero { --photo: 360px; }
-  .hero-img { object-position: 50% 63%; }
-  .hero-inner { padding-top: 32px; }
+  .hero { --photo: 470px; --fade: 155px; }
+  .hero-img { object-position: 50% 84%; }
+  .hero-inner { padding-top: 54px; }
 }
 @media (max-width: 900px) {
   .cond-grid { grid-template-columns: 1fr 1fr; }
